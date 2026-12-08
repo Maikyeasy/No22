@@ -1,0 +1,297 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Botones (todos negros, no cambian de color) ---------- */
+.boton {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #000;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ---------- Cabecera sobre la portada ---------- */
+.cabecera {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+}
+
+.boton-menu {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* En móvil el menú está oculto y se despliega con el botón de hamburguesa */
+.menu-principal {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.menu-principal.abierto {
+    display: flex;
+}
+
+.menu-principal a {
+    padding: 16px;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.logo {
+    width: 70px;
+}
+
+.logo img {
+    width: 100%;
+    display: block;
+}
+
+.acciones-cabecera {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.acciones-cabecera a {
+    display: flex;
+    color: #fff;
+}
+
+/* ---------- Portada ---------- */
+.imagen-portada {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+}
+
+/* ---------- Sección de la colección ---------- */
+.seccion {
+    padding: 32px 16px;
+}
+
+/* ---------- Formulario ---------- */
+.formulario-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 520px;
+    margin-bottom: 32px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.formulario-producto h3 {
+    font-size: 22px;
+}
+
+.formulario-producto label {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.formulario-producto input,
+.formulario-producto select {
+    padding: 10px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* ---------- Listado de productos ---------- */
+.cuadricula-productos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.tarjeta-producto {
+    flex: 0 0 calc(50% - 2px);
+    display: flex;
+    flex-direction: column;
+}
+
+.foto-producto {
+    background-color: #f2f2f2;
+}
+
+.foto-producto img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
+}
+
+.nombre-producto {
+    padding: 12px 12px 4px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.precio-producto {
+    padding: 0 12px 12px;
+    font-size: 13px;
+    color: #666;
+}
+
+.acciones-producto {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding: 0 12px 24px;
+}
+
+.acciones-producto .boton {
+    flex: 1;
+    padding: 10px;
+}
+
+/* ---------- Footer ---------- */
+.pie-pagina {
+    padding: 24px 16px;
+    background-color: #000;
+    color: #fff;
+}
+
+.columnas-pie {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.columna-pie {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.columna-pie h2 {
+    font-size: 14px;
+}
+
+.columna-pie a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.columna-pie p {
+    font-size: 14px;
+    color: #bbb;
+}
+
+.logo-pie {
+    width: 64px;
+}
+
+.copia-pie {
+    margin-top: 24px;
+    font-size: 13px;
+    color: #bbb;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 600px) {
+    .cabecera {
+        padding: 20px 32px;
+    }
+
+    .boton-menu {
+        display: none;
+    }
+
+    .menu-principal {
+        position: static;
+        flex: 1;
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        width: auto;
+        background: none;
+    }
+
+    .menu-principal a {
+        padding: 0;
+    }
+
+    .logo {
+        width: 90px;
+    }
+
+    .seccion {
+        padding: 40px 32px;
+    }
+
+    .tarjeta-producto {
+        flex: 0 0 calc((100% - 8px) / 3);
+    }
+
+    .pie-pagina {
+        padding: 24px 32px;
+    }
+
+    .columnas-pie {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+    .cabecera {
+        padding: 24px 60px;
+    }
+
+    .logo {
+        width: 110px;
+    }
+
+    .seccion {
+        padding: 48px 60px;
+    }
+
+    .tarjeta-producto {
+        flex: 0 0 calc((100% - 12px) / 4);
+    }
+
+    .pie-pagina {
+        padding: 24px 60px;
+    }
+}
